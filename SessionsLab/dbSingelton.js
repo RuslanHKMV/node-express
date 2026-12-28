@@ -11,7 +11,7 @@ const dbSingleton = {
                 host: 'localhost',
                 user: 'root',
                 password: '',
-                database: 'articles',
+                database: 'shopping_db',
             });
 
             // Connect to the database
