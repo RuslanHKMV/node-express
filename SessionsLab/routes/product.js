@@ -5,15 +5,17 @@ const db = dbSingleton.getConnection();
 
 //קבלת רשימת המוצרים הקיימים.
 router.get('/', (req, res) => {
-    
-
-    const query = 'SELECT * FROM products';
-    db.query(query, (err, results) => {
-        if (err) {
-            return res.status(500).json({ message: 'Database error', error: err.message });
-        }
-        return res.status(200).json(results);
-    });
+    try {
+        const query = 'SELECT * FROM products';
+        db.query(query, (err, results) => {
+            if (err) {
+                return res.status(500).json({ message: 'Database error', error: err.message });
+            }
+            return res.status(200).json(results);
+        });
+    } catch (err) {
+        return res.status(500).json({ message: 'Server error', error: err.message });
+    }
 });
 
 module.exports = router;

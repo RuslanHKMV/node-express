@@ -15,3 +15,5 @@ function requireVip(req, res, next) {
 
     next();
 }
+
+module.exports = { requireVip };
